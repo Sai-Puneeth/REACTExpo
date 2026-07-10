@@ -4,6 +4,7 @@ import { useAuthStore } from './src/store/authStore';
 import LoginScreen from './src/screens/LoginScreen';
 import RegisterScreen from './src/screens/RegisterScreen';
 import ComposeScreen from './src/screens/ComposeScreen';
+import { flushQueue, startNetworkListener } from './src/telemetry/offlineQueue';
 
 type Screen = 'login' | 'register' | 'app';
 
@@ -13,6 +14,9 @@ export default function App() {
 
   useEffect(() => {
     restoreSession();
+    flushQueue();
+    const unsubscribe = startNetworkListener();
+    return unsubscribe;
   }, []);
 
   if (isLoading) {

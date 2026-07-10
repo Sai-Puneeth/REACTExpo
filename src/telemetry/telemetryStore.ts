@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { telemetry } from '../api/endpoints';
+import { enqueue } from './offlineQueue';
 
 export type TelemetryEvent = {
   user: number | null;
@@ -23,9 +24,10 @@ export const useTelemetryStore = create<TelemetryStore>((set, get) => ({
     console.log('[Telemetry]', JSON.stringify(event, null, 2));
     set((state) => ({ events: [...state.events, event] }));
 
-    // Fire and forget — send immediately to API
+    // Try to send immediately, fall back to offline queue on failure
     telemetry.logPhone(event).catch((e) => {
-      console.log('[Telemetry] API error:', e?.response?.status, e?.message);
+      console.log('[Telemetry] API failed, queuing offline:', e?.response?.status, e?.message);
+      enqueue(event);
     });
   },
 
