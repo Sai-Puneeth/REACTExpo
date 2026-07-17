@@ -1,15 +1,22 @@
 {
   "expo": {
-    "name": "REACTExpo",
-    "slug": "REACTExpo",
+    "name": "REACT",
+    "slug": "react-smash-lab",
     "version": "1.0.0",
+    "owner": "sai_puneeth",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.smashlab.react",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
+      "package": "com.smashlab.react",
+      "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -20,6 +27,11 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "f0fc7be5-bec6-4665-a49f-a63de4e71a93"
+      }
     }
   }
 }

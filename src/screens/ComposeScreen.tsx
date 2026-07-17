@@ -15,6 +15,7 @@ import { useAuthStore } from '../store/authStore';
 export default function ComposeScreen() {
   const [text, setText] = useState('');
   const events = useTelemetryStore((s) => s.events);
+  const flush = useTelemetryStore((s) => s.flush);
   const logout = useAuthStore((s) => s.logout);
 
   function handleSubmit() {
@@ -45,7 +46,7 @@ export default function ComposeScreen() {
         </TouchableOpacity>
       </View>
 
-      <TouchableOpacity style={styles.logoutBtn} onPress={logout}>
+      <TouchableOpacity style={styles.logoutBtn} onPress={() => { flush(); logout(); }}>
         <Text style={styles.logoutBtnText}>Logout</Text>
       </TouchableOpacity>
 
